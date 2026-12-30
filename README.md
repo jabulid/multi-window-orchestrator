@@ -2,6 +2,8 @@
 
 > 把「多个 AI 对话窗口 / 多代理并行干活」从口头约定变成**可执行的协作协议**。
 > 纯 Python 标准库实现，无需数据库、消息队列或第三方依赖；以原子文件信号 + 后台等待唤醒驱动闭环。
+>
+> 配套只读实时监控台：[**mwo-live**](https://github.com/jabulid/mwo-live) —— 一屏查看窗口状态、派工、信号流与待命锁，零侵入读取本工具的 `.mwo` 状态目录。
 
 ## 为什么需要它
 
@@ -47,6 +49,7 @@ flowchart LR
   QR -->|pass| AS[assistant 复核]
   AS -->|accept pass| D
   D -->|accept-confirm 结单| S
+  S -.只读采集.-> L[mwo-live 实时监控台]
 ```
 
 详细原理见 [设计原理](docs/DESIGN.md)。
@@ -77,7 +80,21 @@ python -m mwo conclude --task demo-01 --round 1 --verdict pass \
 
 完整角色流程、命令速查与排错见 [使用方法](docs/USAGE.md)；目录、预设、环境变量与自定义见 [配置指导](docs/CONFIGURATION.md)。
 
-想要一屏实时查看窗口在线状态、派工、信号流与待命锁？配套只读监控台 [mwo-live](../mwo-live/) 直接读取本工具的 `.mwo` 状态目录，零侵入接入。
+## 配套工具：mwo-live
+
+想要一屏实时查看窗口在线状态、派工、信号流与待命锁？配套只读监控台 **[mwo-live](https://github.com/jabulid/mwo-live)** 直接读取本工具落盘的 `.mwo` 状态目录，只读、零侵入、仅监听 `127.0.0.1`。
+
+- [mwo-live 仓库主页](https://github.com/jabulid/mwo-live)
+- [使用手册](https://github.com/jabulid/mwo-live/blob/main/docs/USAGE.md) · [配置指导](https://github.com/jabulid/mwo-live/blob/main/docs/CONFIGURATION.md) · [一键部署口令](https://github.com/jabulid/mwo-live/blob/main/README.md#一键部署口令)
+
+```bash
+# 两个仓库放在同一父目录：先初始化主包预设，再启动监控台
+cd ../multi-window-orchestrator && python -m mwo preset --apply standard --reset-counters
+cd ../mwo-live && python -m mwo_live --state ../multi-window-orchestrator/.mwo
+# 浏览器打开 http://127.0.0.1:17645/
+```
+
+![mwo-live 主视图：窗口状态板、预检、派工与事件流](https://raw.githubusercontent.com/jabulid/mwo-live/main/docs/screenshots/overview.png)
 
 ## 目录结构
 
