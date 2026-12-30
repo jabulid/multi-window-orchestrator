@@ -1,0 +1,29 @@
+{
+  "type": "window_presets",
+  "note": "Change active_preset to switch topologies, then run: python -m mwo preset --apply <name> --reset-counters. Only the worker roster is synced; signals, assignments and history are untouched.",
+  "active_preset": "standard",
+  "presets": {
+    "minimal": {
+      "label": "Minimal: 2 workers + code reviewer + director",
+      "workers": ["worker-1", "worker-2"],
+      "code_reviewer": "code-reviewer",
+      "director": "director"
+    },
+    "standard": {
+      "label": "Standard: 3 workers + code reviewer + QA reviewer + director",
+      "workers": ["worker-1", "worker-2", "worker-3"],
+      "code_reviewer": "code-reviewer",
+      "qa_reviewer": "qa-reviewer",
+      "director": "director"
+    },
+    "full": {
+      "label": "Full: 5 workers + code reviewer + QA reviewer + assistant + issue assistant + director",
+      "workers": ["worker-1", "worker-2", "worker-3", "worker-4", "worker-5"],
+      "code_reviewer": "code-reviewer",
+      "qa_reviewer": "qa-reviewer",
+      "assistant": "assistant",
+      "issue_assistant": "issue-assistant",
+      "director": "director"
+    }
+  }
+}
