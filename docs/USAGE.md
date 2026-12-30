@@ -243,4 +243,5 @@ python -m mwo issue-push --batch b1
 
 - 想用更轻或更全的拓扑，把口令中的 `standard` 换成 `minimal` 或 `full` 即可；
 - 若 agent 只支持单会话，它会退化为「挂起主等待循环 + 按需执行单轮闭环」，此时按第 2、3 节手工分窗更稳妥；
-- 口令中的仓库名可按你实际克隆的目录名替换，状态目录可通过 `MWO_STATE` 指定（见 [配置指导](CONFIGURATION.md)）。
+- 口令中的仓库名可按你实际克隆的目录名替换，状态目录可通过 `MWO_STATE` 指定（见 [配置指导](CONFIGURATION.md)）；
+- 需要一屏实时观测窗口状态、信号流与待命锁时，可搭配配套只读监控台 [mwo-live](https://github.com/jabulid/mwo-live)：`MWO_STATE=<状态目录> python -m mwo_live`，浏览器打开 `http://127.0.0.1:17645/`（只读，不影响本工具闭环）。
